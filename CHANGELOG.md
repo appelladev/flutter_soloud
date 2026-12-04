@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Added
+- **Looping regions**: `setLoopFadeTime` fades a voice out for a few milliseconds before the end of its loop region and in after it wraps to the loop point, so that a region cut at any point, such as a passage of a song marked to practise, no longer clicks at the wrap. It is off by default, which keeps the wrap sample-exact for sample instruments and music with prepared loop points. `getLoopFadeTime` reads it.
+
 ### Fixes
 - **`LoadMode.disk`**: seeking an MP3 backwards no longer decodes the file from its start. A voice now builds a seek table from the frame headers when it starts, and seeks from the nearest point before the target. A seek near the end of a long MP3 used to read most of the file while holding the audio mutex, so a seek slider stuttered and every voice dropped out until the seek finished.
 
